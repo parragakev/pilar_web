@@ -179,7 +179,7 @@ footer {
 
 /* Layout utilidades */
 main {
-  padding: 28px 0;
+  padding: 28px 25px;
   background: #0a0b12;
 }
 .h1 {
@@ -1028,7 +1028,7 @@ footer {
 }
 
 /* El botón de enviar */
-.form-busqueda button[type="submit"] {
+.form-busqueda button[type="submit"], button {
     background-color: var(--violet); /* Usa tu variable violeta */
     color: var(--text); /* Usa tu variable de texto */
     border: none;
