@@ -57,6 +57,12 @@
           grid-template-columns: 1fr; /* 1 por fila en móviles */
         }
       }
+
+      a.personaje-link { text-decoration: none; color: inherit; }
+      .personaje-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(122, 78, 246, 0.2);
+      }
     </style>
   </head>
   <body>
@@ -76,7 +82,7 @@
           <ul>
             <li><a href="../index.html">Home</a></li>
             <li><a href="../pages/trama.html">Trama</a></li>
-            <li><a href="../pages/personajes.html">Personajes</a></li>
+            <li><a href="http://localhost/web/php/personajes.php">Personajes</a></li>
             <li><a href="../pages/estetica.html">Estética</a></li>
             <li><a href="../pages/musica.html">Música</a></li>
             <li><a href="../pages/fans.html">Fans</a></li>
@@ -95,154 +101,54 @@
     </header>
 
     <main class="fullwidth">
+      <?php
+        $host = '127.0.0.1'; 
+        $user = 'root';
+        $pass = '';
+        $db   = 'euphoria';
+        $conn = new mysqli($host, $user, $pass, $db);
+
+        if ($conn->connect_error) {
+          die("Error de conexión: " . $conn->connect_error);
+        }
+        $conn->set_charset('utf8mb4');
+
+        $sql = "SELECT id, nombre, descripcion, imagen_url FROM personajes ORDER BY id ASC";
+        $resultado = $conn->query($sql);
+      ?>
       <h1>Personajes</h1>
-
       <div class="personajes-grid">
-        <div class="personaje-card">
-          <h3>Rue Bennett</h3>
-          <img
-            src="../assets/imagenes.jpg/personajesrue.jpg"
-            alt="Rue Bennett"
-          />
-          <p>
-            Adolescente con problemas de adicción, es la narradora principal y
-            refleja la lucha constante entre recaídas y búsqueda de sentido.
-          </p>
-        </div>
+        <?php
+          // 3. El Loop de PHP
+          // Mientras haya filas en los resultados, imprime una "card"
+          if ($resultado->num_rows > 0) {
+            while ($personaje = $resultado->fetch_assoc()) {
 
-        <div class="personaje-card">
-          <h3>Jules Vaughn</h3>
-          <img
-            src="../assets/imagenes.jpg/personajesjules.jpg"
-            alt="Personaje 2"
-          />
-          <p>
-            Recién llegada a East Highland, es libre, creativa y soñadora. Su
-            energía única y su relación con Rue marcan gran parte de la
-            historia.
-          </p>
-        </div>
+              // Usamos htmlspecialchars por seguridad
+              $id = htmlspecialchars($personaje['id']);
+              $nombre = htmlspecialchars($personaje['nombre']);
+              $img = htmlspecialchars($personaje['imagen_url']);
+              // Acortamos la descripción para la tarjeta
+              $desc_corta = htmlspecialchars(mb_substr($personaje['descripcion'], 0, 50)) . '...';
 
-        <div class="personaje-card">
-          <h3>Cassie Howard</h3>
-          <img
-            src="../assets/imagenes.jpg/personajescassie.jpg"
-            alt="Personaje 3"
-          />
-          <p>
-            Insegura y vulnerable, busca constantemente amor y aprobación, lo
-            que la lleva a tomar decisiones impulsivas.
-          </p>
-        </div>
+              echo "
+              <a href='personaje-detalle.php?id={$id}' class='personaje-link'>
+                <div class='personaje-card'>
+                  <h3>{$nombre}</h3>
+                  <img src='{$img}' alt='{$nombre}' />
+                <p>{$desc_corta}</p>
+                </div>
+              </a>
+              ";
+            }
+          } else {
+            echo "<p>No se encontraron personajes.</p>";
+          }
 
-        <div class="personaje-card">
-          <h3>Maddy Perez</h3>
-          <img
-            src="../assets/imagenes.jpg/personajesmaddy.jpg"
-            alt="Personaje 4"
-          />
-          <p>
-            Segura y carismática, con un estilo fuerte e icónico. Su relación
-            con Nate está marcada por la toxicidad y la pasión.
-          </p>
-        </div>
-
-        <div class="personaje-card">
-          <h3>Nate Jacobs</h3>
-          <img
-            src="../assets/imagenes.jpg/personajesnate.jpg"
-            alt="Personaje 5"
-          />
-          <p>
-            Chico popular y manipulador. Vive entre la fachada de perfección y
-            la violencia heredada de su padre.
-          </p>
-        </div>
-
-        <div class="personaje-card">
-          <h3>Kat Hernandez</h3>
-          <img
-            src="../assets/imagenes.jpg/personajeskat.jpg"
-            alt="Personaje 6"
-          />
-          <p>
-            Adolescente que explora su sexualidad y poder personal,
-            transformando su imagen y enfrentando sus inseguridades.
-          </p>
-        </div>
-
-        <div class="personaje-card">
-          <h3>Fezco</h3>
-          <img
-            src="../assets/imagenes.jpg/personajesfrezco.jpg"
-            alt="Personaje 7"
-          />
-          <p>
-            Traficante de drogas. A pesar de su entorno violento, protege a Rue
-            y demuestra una lealtad inquebrantable hacia quienes quiere.
-          </p>
-        </div>
-
-        <div class="personaje-card">
-          <h3>Gia Bennett</h3>
-          <img
-            src="../assets/imagenes.jpg/personajesgia.jpg"
-            alt="Personaje 8"
-          />
-          <p>
-            Hermana menor de Rue. Sufre las consecuencias del camino de su
-            hermana, representando la mirada de la familia.
-          </p>
-        </div>
-
-        <div class="personaje-card">
-          <h3>Leslie Bennett</h3>
-          <img
-            src="../assets/imagenes.jpg/personajesleslie.jpg"
-            alt="Personaje 9"
-          />
-          <p>
-            Madre de Rue y Gia. Firme pero amorosa, lucha por mantener unida a
-            su familia frente a la adicción de su hija.
-          </p>
-        </div>
-
-        <div class="personaje-card">
-          <h3>Lexi Howard</h3>
-          <img
-            src="../assets/imagenes.jpg/personajeslexi.jpg"
-            alt="Personaje 10"
-          />
-          <p>
-            Hermana de Cassie, más reservada y observadora. Encuentra su voz a
-            través del teatro y la escritura.
-          </p>
-        </div>
-
-        <div class="personaje-card">
-          <h3>Cal Jacobs</h3>
-          <img
-            src="../assets/imagenes.jpg/personajescal.jpg"
-            alt="Personaje 11"
-          />
-          <p>
-            Padre de Nate. Respetado en la sociedad, pero con una doble vida
-            marcada por secretos y contradicciones.
-          </p>
-        </div>
-
-        <div class="personaje-card">
-          <h3>Ashtray</h3>
-          <img
-            src="../assets/imagenes.jpg/personajesashtrey.jpg"
-            alt="Personaje 12"
-          />
-          <p>
-            Hermano pequeño de Fezco, involucrado en el negocio de las drogas
-            desde muy chico, violento y protector.
-          </p>
-        </div>
-      </div>
+          // 5. Cierra la conexión
+          $conn->close();
+        ?>
+      </div> 
     </main>
 
     <!-- FOOTER -->

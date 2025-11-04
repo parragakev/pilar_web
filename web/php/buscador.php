@@ -1,16 +1,10 @@
 <?php
 // === 1. Obtener el término de búsqueda ===
-// Verificamos que 'q' exista y no esté vacío
 if ( !isset($_GET['q']) || empty($_GET['q']) ) {
     die("Error: No se proporcionó un término de búsqueda.");
 }
 
-// Limpiamos el término de búsqueda para usarlo en SQL
 $termino_busqueda = $_GET['q'];
-
-// Preparamos el término para la consulta "LIKE"
-// % significa "cualquier cosa"
-// '%termino%' buscará cualquier registro que CONTENGA el término
 $termino_sql = "%" . $termino_busqueda . "%";
 
 
@@ -19,9 +13,8 @@ $host = '127.0.0.1';
 $user = 'root';
 $pass = '';
 $db   = 'euphoria';
-$port = 3306;     
 
-$conn = new mysqli($host, $user, $pass, $db, $port);
+$conn = new mysqli($host, $user, $pass, $db);
 
 if ($conn->connect_error) {
     die("Error de conexión: " . $conn->connect_error);
@@ -29,81 +22,128 @@ if ($conn->connect_error) {
 $conn->set_charset('utf8mb4');
 
 
-// === 3. La Consulta SQL de Búsqueda ===
-// Esta es la magia.
-// Buscamos en la tabla 'personajes'
-// donde el 'nombre' O la 'descripcion' SE PAREZCAN (LIKE) al término.
-$sql = "SELECT nombre, descripcion, pagina_url 
+// === 3. LA CONSULTA CORREGIDA ===
+
+// CAMBIO 1: Seleccionamos el 'id' y la 'imagen_url' (no 'pagina_url')
+// CAMBIO 2: Buscamos SOLO en 'nombre'
+$sql = "SELECT id, nombre, descripcion, imagen_url 
         FROM personajes 
-        WHERE nombre LIKE ? OR descripcion LIKE ?";
+        WHERE nombre LIKE ?"; // <- ¡Quitamos el "OR descripcion LIKE ?"!
 
 $stmt = $conn->prepare($sql);
 
-// "ss" = dos variables de tipo String
-$stmt->bind_param("ss", $termino_sql, $termino_sql);
+// CAMBIO 3: Ahora solo pasamos un parámetro ("s" en lugar de "ss")
+$stmt->bind_param("s", $termino_sql); 
 
 $stmt->execute();
-$resultado = $stmt->get_result(); // Obtenemos los resultados
+$resultado = $stmt->get_result();
 
 ?>
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <title>Resultados de búsqueda</title>
-  <link rel="stylesheet" href="/web/css/styles.css"> 
-  <style>
-    /* Estilos rápidos para los resultados */
-    .resultados-busqueda { max-width: 700px; margin: 40px auto; }
-    .resultado-item { border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin-bottom: 10px; }
-    .resultado-item h3 { margin-top: 0; }
-    .resultado-item a { text-decoration: none; font-weight: bold; }
-    .resultado-item p { color: #555; }
-  </style>
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resultados de: <?php echo htmlspecialchars($termino_busqueda); ?></title>
+    <link rel="stylesheet" href="../css/styles.css" />
 
-  <div class="resultados-busqueda">
-    
-    <h1>Resultados para: "<?php echo htmlspecialchars($termino_busqueda); ?>"</h1>
+    <style>
+      .personajes-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        margin-top: 32px;
+      }
+      .personaje-card {
+        background: var(--panel, #141626);
+        border: 1px solid var(--line, #2a2d47);
+        border-radius: 14px;
+        overflow: hidden;
+        padding: 16px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .personaje-card h3 { margin: 0; font-size: 18px; font-weight: 600; }
+      .personaje-card img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; }
+      .personaje-card p { font-size: 14px; line-height: 1.4; color: var(--muted, #cfd1e6); margin: 0; }
+      a.personaje-link { text-decoration: none; color: inherit; }
+      .personaje-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(122, 78, 246, 0.2);
+      }
+      @media (max-width: 1024px) { .personajes-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 640px) { .personajes-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container topbar">
+        <div class="logo">
+          <a href="../index.html">
+            <img
+              src="../assets/imagenes.jpg/logo.png"
+              alt="Logo Euphoria"
+              style="height: 90px"
+            />
+          </a>
+        </div>
+        <nav aria-label="Navegación principal">
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../pages/trama.html">Trama</a></li>
+            <li><a href="http://localhost/web/php/personajes.php">Personajes</a></li>
+            <li><a href="../pages/estetica.html">Estética</a></li>
+            <li><a href="../pages/musica.html">Música</a></li>
+            <li><a href="../pages/fans.html">Fans</a></li>
+            <!-- En el header -->
+            <a class="login-button" href="http://localhost/web/php/contacto.php">Registrate</a>
+          </ul>
+        </nav>
+        <!--Comienzo busqueda-->
+        <form action="../php/buscador.php" method="GET" class="form-busqueda">
+          <label for="busqueda" class="sr-only">Buscar personaje:</label> 
+          <input type="search" id="busqueda" name="q" placeholder="Buscar personajes, etc..." required>
+          <button type="submit">Buscar</button>
+        </form>
+        <!--Fin busqueda-->
+      </div>
+    </header>
+    <main class="fullwidth">
+      <h1>Resultados para: "<?php echo htmlspecialchars($termino_busqueda); ?>"</h1>
 
-    <?php
-    // === 4. Mostrar los Resultados ===
+      <div class="personajes-grid">
 
-    if ($resultado->num_rows > 0) {
-        
-        echo "<p>Se encontraron " . $resultado->num_rows . " resultados.</p>";
+        <?php
+        if ($resultado->num_rows > 0) {
+          while ($personaje = $resultado->fetch_assoc()) {
 
-        // "fetch_assoc()" obtiene una fila de resultado como un array
-        while ($fila = $resultado->fetch_assoc()) {
-            
-            echo '<div class="resultado-item">';
-            
-            // htmlspecialchars() es por seguridad, para evitar ataques XSS
-            $nombre = htmlspecialchars($fila['nombre']);
-            $url = htmlspecialchars($fila['pagina_url']);
-            $descripcion = htmlspecialchars($fila['descripcion']);
-            
-            echo "<h3><a href='{$url}'>{$nombre}</a></h3>";
-            echo "<p>{$descripcion}</p>";
-            
-            echo '</div>';
+            $id = htmlspecialchars($personaje['id']);
+            $nombre = htmlspecialchars($personaje['nombre']);
+            // CAMBIO 4: Usamos la 'imagen_url' correcta (absoluta)
+            $img = htmlspecialchars($personaje['imagen_url']); 
+            $desc_corta = htmlspecialchars(mb_substr($personaje['descripcion'], 0, 100)) . '...';
+
+            // CAMBIO 5: El enlace apunta a la página de detalle
+            // (Asumiendo que está en /web/pages/)
+            echo "
+            <a href='../php/personaje-detalle.php?id={$id}' class='personaje-link'>
+              <div class='personaje-card'>
+                <h3>{$nombre}</h3>
+                <img src='{$img}' alt='{$nombre}' />
+              <p>{$desc_corta}</p>
+              </div>
+            </a>
+            ";
+          }
+        } else {
+          echo "<p>No se encontraron personajes con ese nombre.</p>";
         }
-
-    } else {
-        // No se encontraron resultados
-        echo "<p>No se encontraron resultados para tu búsqueda.</p>";
-    }
-
-    // === 5. Cerrar la Conexión ===
-    $stmt->close();
-    $conn->close();
-    ?>
-
-    <a href="/web/index.html">Volver al Home</a>
-
-  </div>
-
-</body>
+        $conn->close();
+        ?>
+      </div> 
+    </main>
+  </body>
 </html>

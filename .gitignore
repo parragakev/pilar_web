@@ -1,0 +1,32 @@
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos del editor (VS Code)
+.vscode/
+
+# Dependencias de PHP (si usas Composer)
+/vendor/
+
+# Dependencias de Javascript (si usas npm)
+/node_modules/
+
+# Archivos de log y temporales
+*.log
+*.tmp
+
+# ¡IMPORTANTE! Archivos de configuración y secretos
+# Nunca subas tus contraseñas a Git.
+config.php
+.env
+
+#add
+*.ico
+
+bitnami.css
+applications.html
+personajes_bk.php
+/dashboard/
+/img/
+/webalizer/
+/xampp/
