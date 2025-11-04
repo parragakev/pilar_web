@@ -1,0 +1,63 @@
+/* form.css — estilos para contacto.php y enviar.php */
+
+body {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  background: #0e0f16;
+  color: #f2f3f7;
+}
+
+/* contenedor de alertas */
+.alert {
+  max-width: 600px;
+  margin: 100px auto;
+  padding: 32px;
+  border-radius: 12px;
+  text-align: center;
+  background: #141626;
+  border: 1px solid #2a2d47;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.alert h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.alert.ok h2 {
+  color: #28d07f; /* verde para éxito */
+}
+
+.alert.error h2 {
+  color: #ff6b6b; /* rojo para error */
+}
+
+.alert p {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.alert small {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #b3b6cf;
+}
+
+/* botón principal */
+.btn-primary {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #7a4ef6;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #5a34b8;
+  transform: translateY(-2px);
+}
