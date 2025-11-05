@@ -77,38 +77,50 @@ $conn->close();
         </style>
     </head>
     <body>
-        <header>
-            <div class="container topbar">
-            <div class="logo">
-                <a href="../index.html">
-                <img
-                    src="../assets/imagenes.jpg/logo.png"
-                    alt="Logo Euphoria"
-                    style="height: 90px"
-                />
-                </a>
-            </div>
-            <nav aria-label="Navegación principal">
-                <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="../pages/trama.html">Trama</a></li>
-                <li><a href="../pages/personajes.html">Personajes</a></li>
-                <li><a href="../pages/estetica.html">Estética</a></li>
-                <li><a href="../pages/musica.html">Música</a></li>
-                <li><a href="../pages/fans.html">Fans</a></li>
-                <!-- En el header -->
-                <a class="login-button" href="http://localhost/web/php/contacto.php">Registrate</a>
-                </ul>
-            </nav>
-            <!--Comienzo busqueda-->
-            <form action="../php/buscador.php" method="GET" class="form-busqueda">
-                <label for="busqueda" class="sr-only">Buscar personaje:</label> 
-                <input type="search" id="busqueda" name="q" placeholder="Buscar personajes, etc..." required>
-                <button type="submit">Buscar</button>
-            </form>
-            <!--Fin busqueda-->
-            </div>
-        </header>
+    <header>
+      <div class="container-nb topbar">
+        <div class="logo">
+          <a href="http://localhost/web/index.php">
+            <img
+              src="../assets/imagenes.jpg/logo.png"
+              alt="Logo Euphoria"
+              style="height: 90px"
+            />
+          </a>
+        </div>
+        <nav aria-label="Navegación principal">
+          <ul>
+            <li><a href="http://localhost/web/index.php">Home</a></li>
+            <li><a href="http://localhost/web/pages/trama.php">Trama</a></li>
+            <li><a href="http://localhost/web/pages/personajes.php">Personajes</a></li>
+            <li><a href="http://localhost/web/pages/estetica.php">Estética</a></li>
+            <li><a href="http://localhost/web/pages/musica.php">Música</a></li>
+            <li><a href="http://localhost/web/pages/fans.php">Fans</a></li>
+            <!-- En el header -->
+            <?php if (isset($_SESSION['logueado']) && $_SESSION['logueado'] === true): ?>
+        
+            <!-- Si está logueado -->
+            <li><strong>Hola, <?php echo htmlspecialchars($_SESSION['usuario_nombre']); ?></strong></li>
+            <li><a href="/web/php/logout.php">Cerrar Sesión</a></li>
+
+            <?php else: ?>
+
+            <!-- Si NO está logueado -->
+              <li><a class="login-button" href="http://localhost/web/pages/contacto.php">Registrate</a></li>
+            <li><a href="http://localhost/web/pages/login.php">Login</a></li>
+
+          <?php endif; ?>
+          </ul>
+        </nav>
+        <!--Comienzo busqueda-->
+        <form action="../php/buscador.php" method="GET" class="form-busqueda">
+          <label for="busqueda" class="sr-only">Buscar personaje:</label> 
+          <input type="search" id="busqueda" name="q" placeholder="Buscar personajes..." required>
+          <button type="submit">Buscar</button>
+        </form>
+        <!--Fin busqueda-->
+      </div>
+    </header>
         <main>
             <div class="galeria-container">
             <div class="personaje-detalle-card">

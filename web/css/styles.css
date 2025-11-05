@@ -1,5 +1,93 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap");
 
+/********************************nav bar*/
+/* Ajusta el padding de .container para que .topbar tenga espacio */
+.container-nb {
+  max-width: 1400px; /* <-- AMPLIADO (era 1200px) para dar más espacio */
+  margin-inline: auto;
+  padding-inline: 10px; /* <-- REDUCIDO (era 15px) para mover el logo/buscador a los bordes */
+}
+
+/* Header */
+header {
+  background: #050507;
+  border-bottom: 1px solid #0f101a;
+}
+
+/* .topbar modificado */
+.topbar {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  width: 100%;
+}
+
+.logo {
+  flex-shrink: 0; /* Evita que el logo se encoja */
+}
+
+/* nav modificado */
+nav {
+  flex-grow: 1; /* La nav ocupa el espacio sobrante */
+  margin-left: 24px; /* Espacio junto al logo */
+  margin-right: 24px; /* Espacio junto al buscador */
+  min-width: 0; 
+}
+
+/* nav ul modificado */
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center; 
+  gap: 22px; /* <-- AUMENTADO (era 16px) gracias al espacio extra */
+  margin: 0;
+  padding: 0;
+  flex-wrap: nowrap; /* ¡LA CLAVE! Fuerza todo a una línea */
+  width: 100%; 
+  justify-content: center; 
+}
+
+/* Regla UNIFICADA para todos los items del menú */
+nav ul li,
+nav ul a {
+  font-size: 18px; /* <-- TAMAÑO ORIGINAL RESTAURADO (era 15px) */
+  font-weight: 500;
+  white-space: nowrap; /* Evita que se partan los links */
+  opacity: 0.95;
+  color: var(--text); /* Color de texto base */
+}
+
+/* Estilo solo para los links (<a>) */
+nav ul a {
+  text-decoration: none;
+}
+
+nav ul a:hover {
+  text-decoration: underline;
+}
+
+nav ul a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+/* Estilos para el estado de login (leídos de tu PHP) */
+nav ul li[style*="color: var(--cyan)"] {
+  font-weight: 600;
+  color: var(--cyan); /* Asegura que el color se aplique */
+}
+
+nav ul a[style*="color: var(--fuchsia)"] {
+  font-weight: 600;
+  color: var(--fuchsia); /* Asegura que el color se aplique */
+}
+
+/* Regla para el buscador */
+.form-busqueda {
+  flex-shrink: 0; /* Evita que el buscador se encoja */
+}
+
+/************************************nav bar end*/
+
 :root {
   --bg: #0e0f16;
   --panel: #141626;
@@ -48,40 +136,11 @@ header {
   background: #050507;
   border-bottom: 1px solid #0f101a;
 }
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0;
-}
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+
 .word {
   font-size: 28px;
   letter-spacing: 0.02em;
   font-weight: 300;
-}
-nav ul {
-  list-style: none;
-  display: flex;
-  gap: 22px;
-  margin: 0;
-  padding: 0;
-}
-nav a {
-  font-size: 25px;
-  font-weight: 500;
-  opacity: 0.95;
-}
-nav a:hover {
-  text-decoration: underline;
-}
-nav a[aria-current="page"] {
-  text-decoration: underline;
 }
 
 /* Hero */
@@ -1018,7 +1077,7 @@ footer {
     font-size: 0.9em;
     font-family: inherit; /* Hereda "Montserrat" */
     padding: 4px 8px; /* Padding interno */
-    width: 150px; /* Ancho inicial (se puede ajustar) */
+    width: 200px; /* Ancho inicial (se puede ajustar) */
 }
 
 /* El texto del placeholder */
@@ -1044,3 +1103,52 @@ footer {
 .form-busqueda button[type="submit"]:hover {
     background-color: var(--fuchsia); 
 }
+/********************** comentarios */
+.form-comentario-container, .form-comentario-login {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 25px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .form-comentario-container h3 {
+    margin-top: 0;
+    color: var(--violet);
+  }
+  .form-comentario {
+    display: grid;
+    gap: 15px;
+  }
+  .form-comentario textarea {
+    width: 100%;
+    padding: 12px;
+    background: #0c0e17;
+    border: 1px solid #2a2d47;
+    color: #fff;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: 'Montserrat', sans-serif;
+    resize: vertical;
+  }
+  .form-comentario button {
+    background: var(--violet);
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 16px;
+    justify-self: start; /* Para que el botón no ocupe todo el ancho */
+  }
+  .form-comentario-login a {
+    color: var(--cyan);
+    font-weight: 600;
+  }
+  .sr-only { 
+    position: absolute; width: 1px; height: 1px; 
+    padding: 0; margin: -1px; overflow: hidden; 
+    clip: rect(0,0,0,0); border: 0; 
+  }
+/**************************Fin comentarios*/

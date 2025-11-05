@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="es">
   <head>
@@ -8,9 +9,9 @@
   </head>
   <body id="top">
     <header>
-      <div class="container topbar">
+      <div class="container-nb topbar">
         <div class="logo">
-          <a href="./index.html">
+          <a href="http://localhost/web/index.php">
             <img
               src="./assets/imagenes.jpg/logo.png"
               alt="Logo Euphoria"
@@ -20,21 +21,32 @@
         </div>
         <nav aria-label="Navegación principal">
           <ul>
-            <li><a href="./index.html">Home</a></li>
-            <li><a href="./pages/trama.html">Trama</a></li>
-            <li><a href="http://localhost/web/php/personajes.php">Personajes</a></li>
-            <li><a href="./pages/estetica.html">Estética</a></li>
-            <li><a href="./pages/musica.html">Música</a></li>
-            <li><a href="./pages/fans.html">Fans</a></li>
+            <li><a href="http://localhost/web/index.php">Home</a></li>
+            <li><a href="http://localhost/web/pages/trama.php">Trama</a></li>
+            <li><a href="http://localhost/web/pages/personajes.php">Personajes</a></li>
+            <li><a href="http://localhost/web/pages/estetica.php">Estética</a></li>
+            <li><a href="http://localhost/web/pages/musica.php">Música</a></li>
+            <li><a href="http://localhost/web/pages/fans.php">Fans</a></li>
             <!-- En el header -->
-            <a class="login-button" href="http://localhost/web/php/contacto.php"
-              >Registrate</a>
+            <?php if (isset($_SESSION['logueado']) && $_SESSION['logueado'] === true): ?>
+        
+            <!-- Si está logueado -->
+            <li><strong>Hola, <?php echo htmlspecialchars($_SESSION['usuario_nombre']); ?></strong></li>
+            <li><a href="/web/php/logout.php">Cerrar Sesión</a></li>
+
+            <?php else: ?>
+
+            <!-- Si NO está logueado -->
+            <li><a class="login-button" href="http://localhost/web/pages/contacto.php">Registrate</a></li>
+            <li><a href="http://localhost/web/pages/login.php">Login</a></li>
+
+          <?php endif; ?>
           </ul>
         </nav>
         <!--Comienzo busqueda-->
         <form action="php/buscador.php" method="GET" class="form-busqueda">
           <label for="busqueda" class="sr-only">Buscar personaje:</label> 
-          <input type="search" id="busqueda" name="q" placeholder="Buscar personajes, etc..." required>
+          <input type="search" id="busqueda" name="q" placeholder="Buscar personajes..." required>
           <button type="submit">Buscar</button>
         </form>
         <!--Fin busqueda-->
@@ -107,6 +119,49 @@
         Click acá para ver momentos icónicos de la serie
       </div>
     </section>
+
+    <!-- seccion comentarios -->
+    <?php
+// Pega este bloque de código donde quieras que aparezca el formulario
+// (Asegúrate de que session_start() ya fue llamado al inicio de la página)
+
+// Comprobamos si el usuario está logueado
+if (isset($_SESSION['logueado']) && $_SESSION['logueado'] === true):
+?>
+
+  <!-- Si ESTÁ logueado, muestra el formulario -->
+    <div class="form-comentario-container">
+      <h3>¡Hola, <?php echo htmlspecialchars($_SESSION['usuario_nombre']); ?>! Dejá tu comentario:</h3>
+      
+      <form class="form-comentario" action="/web/php/enviar-comentario.php" method="POST">
+        
+        <label for="comentario" class="sr-only">Tu comentario:</label>
+        <textarea 
+          id="comentario" 
+          name="comentario" 
+          rows="5" 
+          placeholder="Escribí tu opinión sobre la serie..." 
+          required></textarea>
+          
+        <button type"submit">Enviar Comentario</button>
+      </form>
+    </div>
+
+    <?php
+    else:
+    ?>
+
+      <!-- Si NO está logueado, muestra un mensaje para que inicie sesión -->
+      <div class="form-comentario-login">
+        <p>
+          <a href="http://localhost/web/pages/login.php">Iniciá sesión</a> para dejar tu comentario.
+        </p>
+      </div>
+
+    <?php
+    endif;
+    ?>
+  <!-- Fin seccion Comentarios  -->
 
     <footer>
       <div class="footer-wrap">
